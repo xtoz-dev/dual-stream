@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAZN Side by Side</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: #d2d2d7;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-soft: 0 2px 12px rgba(0,0,0,0.04);
+      --input-bg: #fbfbfd;
+      --viewer-label-bg: #fbfbfd;
+      --notice-bg: rgba(0, 113, 227, 0.06);
+      --empty-grad-start: #1d1d1f;
+      --empty-grad-end: #2d2d2f;
+    }
+
+    body.dark {
+      --bg: #000000;
+      --card-bg: #1c1c1e;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent: #2997ff;
+      --accent-hover: #3da0ff;
+      --border: #38383a;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-soft: 0 2px 12px rgba(0,0,0,0.3);
+      --input-bg: #2c2c2e;
+      --viewer-label-bg: #2c2c2e;
+      --notice-bg: rgba(41, 151, 255, 0.12);
+      --empty-grad-start: #0a0a0a;
+      --empty-grad-end: #1c1c1e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .header .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Input Card */
+    .input-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .input-group .hint {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group input::placeholder {
+      color: #86868b;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: inherit;
+      border-radius: 980px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 113, 227, 0.08);
+    }
+
+    body.dark .btn-secondary:hover {
+      background: rgba(41, 151, 255, 0.15);
+    }
+
+    /* Viewers */
+    .viewers-section {
+      margin-top: 16px;
+    }
+
+    .viewers-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .viewers-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .viewers-header span {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .viewers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .viewers-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 1000px;
+    }
+
+    @media (max-width: 900px) {
+      .viewers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .viewer-panel {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: opacity 0.2s ease;
+    }
+
+    .viewer-panel.is-off .viewer-frame-wrap {
+      display: none;
+    }
+
+    .viewer-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--viewer-label-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .viewer-label-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-label span.title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .toggle-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .resize-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .resize-control label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .resize-control input[type="range"] {
+      width: 100px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .resize-control .size-value {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      min-width: 40px;
+    }
+
+    .viewer-label a.open-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .viewer-label a.open-link:hover {
+      text-decoration: underline;
+    }
+
+    .viewer-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 default */
+      background: #000;
+      transition: padding-top 0.15s ease;
+    }
+
+    .viewer-frame-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .viewer-empty {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--empty-grad-start) 0%, var(--empty-grad-end) 100%);
+      color: #86868b;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .viewer-empty svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .viewer-empty p {
+      font-size: 0.95rem;
+      max-width: 280px;
+    }
+
+    /* Notice */
+    .notice {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background: var(--notice-bg);
+      border-radius: var(--radius-sm);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .notice p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .notice strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div style="display:flex;justify-content:flex-end;max-width:1600px;margin:0 auto 8px;">
+        <button class="toggle-btn" id="themeToggle" type="button" aria-label="Theme umschalten">🌙 Dunkel</button>
+      </div>
+      <p class="eyebrow">Multi-View</p>
+      <h1>Zwei Streams.<br>Nebeneinander.</h1>
+      <p>Füge zwei DAZN-Links ein und verfolge beide Inhalte gleichzeitig auf einer Seite.</p>
+    </header>
+
+    <!-- Input Card -->
+    <section class="input-card" aria-label="Link-Eingabe">
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="link1">DAZN-Link 1</label>
+          <input type="url" id="link1" placeholder="https://www.dazn.com/..." autocomplete="off" spellcheck="false">
+          <span class="hint">Vollständige URL einfügen</span>
+        </div>
+        <div class="input-group">
+          <label for="link2">DAZN-Link 2</label>
+          <input type="url" id="link2" placeholder="https://www.dazn.com/..." autocomplete="off" spellcheck="false">
+          <span class="hint">Vollständige URL einfügen</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="loadBtn" type="button">Nebeneinander anzeigen</button>
+        <button class="btn btn-secondary" id="clearBtn" type="button">Zurücksetzen</button>
+      </div>
+    </section>
+
+    <!-- Viewers -->
+    <section class="viewers-section" aria-label="Stream-Ansicht">
+      <div class="viewers-header">
+        <h2>Ansicht</h2>
+        <span id="statusText">Bereit</span>
+      </div>
+      <div class="viewers-grid" id="viewersGrid">
+        <!-- Panel 1 -->
+        <div class="viewer-panel" id="panel1">
+          <div class="viewer-label">
+            <div class="viewer-label-left">
+              <span class="title">Stream 1</span>
+              <button class="toggle-btn active" id="toggle1" type="button" aria-pressed="true">
+                <span class="dot"></span> An
+              </button>
+              <div class="resize-control">
+                <label for="height1">Höhe</label>
+                <input type="range" id="height1" min="30" max="85" value="56">
+                <span class="size-value" id="heightVal1">56%</span>
+              </div>
+              <button class="toggle-btn" id="fs1" type="button">Vollbild</button>
+            </div>
+            <a id="openLink1" class="open-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">In neuem Tab öffnen</a>
+          </div>
+          <div class="viewer-frame-wrap" id="wrap1">
+            <div class="viewer-empty" id="empty1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polygon points="10 9 16 12 10 15 10 9"></polygon>
+              </svg>
+              <p>Link einfügen und auf „Anzeigen“ klicken</p>
+            </div>
+          </div>
+        </div>
+        <!-- Panel 2 -->
+        <div class="viewer-panel" id="panel2">
+          <div class="viewer-label">
+            <div class="viewer-label-left">
+              <span class="title">Stream 2</span>
+              <button class="toggle-btn active" id="toggle2" type="button" aria-pressed="true">
+                <span class="dot"></span> An
+              </button>
+              <div class="resize-control">
+                <label for="height2">Höhe</label>
+                <input type="range" id="height2" min="30" max="85" value="56">
+                <span class="size-value" id="heightVal2">56%</span>
+              </div>
+              <button class="toggle-btn" id="fs2" type="button">Vollbild</button>
+            </div>
+            <a id="openLink2" class="open-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">In neuem Tab öffnen</a>
+          </div>
+          <div class="viewer-frame-wrap" id="wrap2">
+            <div class="viewer-empty" id="empty2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polygon points="10 9 16 12 10 15 10 9"></polygon>
+              </svg>
+              <p>Link einfügen und auf „Anzeigen“ klicken</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice -->
+    <div class="notice">
+      <p><strong>Hinweis:</strong> Einige Anbieter blockieren das Einbetten in andere Websites (X-Frame-Options / Content-Security-Policy). Sollte ein Stream nicht geladen werden, nutze den Link „In neuem Tab öffnen“.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Lokale Seite – Links werden nur in deinem Browser geladen.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const link1Input = document.getElementById('link1');
+      const link2Input = document.getElementById('link2');
+      const loadBtn = document.getElementById('loadBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const wrap1 = document.getElementById('wrap1');
+      const wrap2 = document.getElementById('wrap2');
+      const empty1 = document.getElementById('empty1');
+      const empty2 = document.getElementById('empty2');
+      const openLink1 = document.getElementById('openLink1');
+      const openLink2 = document.getElementById('openLink2');
+      const statusText = document.getElementById('statusText');
+
+      const panel1 = document.getElementById('panel1');
+      const panel2 = document.getElementById('panel2');
+      const toggle1 = document.getElementById('toggle1');
+      const toggle2 = document.getElementById('toggle2');
+      const height1 = document.getElementById('height1');
+      const height2 = document.getElementById('height2');
+      const heightVal1 = document.getElementById('heightVal1');
+      const heightVal2 = document.getElementById('heightVal2');
+      const viewersGrid = document.getElementById('viewersGrid');
+      const fs1Btn = document.getElementById('fs1');
+      const fs2Btn = document.getElementById('fs2');
+      const themeToggle = document.getElementById('themeToggle');
+
+      // Store current URLs so toggling back on can restore
+      let currentUrl1 = '';
+      let currentUrl2 = '';
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle('dark', isDark);
+        if (themeToggle) {
+          themeToggle.textContent = isDark ? '☀️ Hell' : '🌙 Dunkel';
+        }
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      // Init theme
+      (function initTheme() {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const useDark = stored ? stored === 'dark' : prefersDark;
+        applyTheme(useDark);
+      })();
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          const isDark = document.body.classList.contains('dark');
+          applyTheme(!isDark);
+        });
+      }
+
+      function isValidUrl(str) {
+        if (!str || typeof str !== 'string') return false;
+        try {
+          const url = new URL(str);
+          return url.protocol === 'http:' || url.protocol === 'https:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setViewer(wrapEl, emptyEl, url, openLinkEl) {
+        const existingIframe = wrapEl.querySelector('iframe');
+        if (existingIframe) {
+          existingIframe.remove();
+        }
+
+        if (url && isValidUrl(url)) {
+          if (emptyEl) emptyEl.style.display = 'none';
+          const iframe = document.createElement('iframe');
+          iframe.src = url;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          iframe.title = 'Stream Ansicht';
+          wrapEl.appendChild(iframe);
+
+          if (openLinkEl) {
+            openLinkEl.href = url;
+            openLinkEl.style.display = 'inline';
+          }
+        } else {
+          if (emptyEl) emptyEl.style.display = 'flex';
+          if (openLinkEl) openLinkEl.style.display = 'none';
+        }
+      }
+
+      function updateGridLayout() {
+        const p1Off = panel1.classList.contains('is-off');
+        const p2Off = panel2.classList.contains('is-off');
+        if (p1Off || p2Off) {
+          viewersGrid.classList.add('single');
+        } else {
+          viewersGrid.classList.remove('single');
+        }
+      }
+
+      // Load button
+      loadBtn.addEventListener('click', function() {
+        const url1 = link1Input.value.trim();
+        const url2 = link2Input.value.trim();
+
+        const url1Valid = url1 === '' || isValidUrl(url1);
+        const url2Valid = url2 === '' || isValidUrl(url2);
+
+        if (!url1Valid || !url2Valid) {
+          statusText.textContent = 'Bitte gültige https:// Links eingeben.';
+          statusText.style.color = '#d32f2f';
+          return;
+        }
+
+        statusText.style.color = '';
+        currentUrl1 = url1;
+        currentUrl2 = url2;
+
+        if (!panel1.classList.contains('is-off')) {
+          setViewer(wrap1, empty1, url1, openLink1);
+        }
+        if (!panel2.classList.contains('is-off')) {
+          setViewer(wrap2, empty2, url2, openLink2);
+        }
+
+        if (url1 || url2) {
+          statusText.textContent = 'Aktualisiert';
+        } else {
+          statusText.textContent = 'Bereit';
+        }
+      });
+
+      // Clear button
+      clearBtn.addEventListener('click', function() {
+        link1Input.value = '';
+        link2Input.value = '';
+        currentUrl1 = '';
+        currentUrl2 = '';
+        setViewer(wrap1, empty1, '', openLink1);
+        setViewer(wrap2, empty2, '', openLink2);
+        statusText.textContent = 'Bereit';
+        statusText.style.color = '';
+      });
+
+      // Toggle panel 1
+      toggle1.addEventListener('click', function() {
+        const isOff = panel1.classList.toggle('is-off');
+        if (isOff) {
+          toggle1.classList.remove('active');
+          toggle1.innerHTML = '<span class="dot"></span> Aus';
+          toggle1.setAttribute('aria-pressed', 'false');
+        } else {
+          toggle1.classList.add('active');
+          toggle1.innerHTML = '<span class="dot"></span> An';
+          toggle1.setAttribute('aria-pressed', 'true');
+          if (currentUrl1) {
+            setViewer(wrap1, empty1, currentUrl1, openLink1);
+          }
+        }
+        updateGridLayout();
+      });
+
+      // Toggle panel 2
+      toggle2.addEventListener('click', function() {
+        const isOff = panel2.classList.toggle('is-off');
+        if (isOff) {
+          toggle2.classList.remove('active');
+          toggle2.innerHTML = '<span class="dot"></span> Aus';
+          toggle2.setAttribute('aria-pressed', 'false');
+        } else {
+          toggle2.classList.add('active');
+          toggle2.innerHTML = '<span class="dot"></span> An';
+          toggle2.setAttribute('aria-pressed', 'true');
+          if (currentUrl2) {
+            setViewer(wrap2, empty2, currentUrl2, openLink2);
+          }
+        }
+        updateGridLayout();
+      });
+
+      // Resize height 1
+      height1.addEventListener('input', function() {
+        const val = height1.value;
+        wrap1.style.paddingTop = val + '%';
+        heightVal1.textContent = val + '%';
+      });
+
+      // Resize height 2
+      height2.addEventListener('input', function() {
+        const val = height2.value;
+        wrap2.style.paddingTop = val + '%';
+        heightVal2.textContent = val + '%';
+      });
+
+      function requestPanelFullscreen(panelEl) {
+        const target = panelEl || null;
+        if (!target) return;
+        if (target.requestFullscreen) {
+          target.requestFullscreen();
+        } else if (target.webkitRequestFullscreen) {
+          target.webkitRequestFullscreen();
+        } else if (target.msRequestFullscreen) {
+          target.msRequestFullscreen();
+        }
+      }
+
+      if (fs1Btn) {
+        fs1Btn.addEventListener('click', function() {
+          requestPanelFullscreen(panel1);
+        });
+      }
+      if (fs2Btn) {
+        fs2Btn.addEventListener('click', function() {
+          requestPanelFullscreen(panel2);
+        });
+      }
+
+      // Enter key submits
+      [link1Input, link2Input].forEach(function(input) {
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            loadBtn.click();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
