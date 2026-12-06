@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DAZN Side by Side</title>
+  <title>Dual Stream Viewer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -233,19 +233,13 @@
 
     .viewers-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
       gap: 24px;
     }
 
     .viewers-grid.single {
       grid-template-columns: 1fr;
       max-width: 1000px;
-    }
-
-    @media (max-width: 900px) {
-      .viewers-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .viewer-panel {
@@ -277,6 +271,26 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .remove-btn {
+      color: #d32f2f;
+      border-color: rgba(211,47,47,0.4);
+    }
+
+    .remove-btn:hover {
+      border-color: #d32f2f;
+      background: rgba(211,47,47,0.08);
+    }
+
+    body.dark .remove-btn {
+      color: #ff6b6b;
+      border-color: rgba(255,107,107,0.4);
+    }
+
+    body.dark .remove-btn:hover {
+      border-color: #ff6b6b;
+      background: rgba(255,107,107,0.12);
     }
 
     .viewer-label span.title {
@@ -447,26 +461,27 @@
         <button class="toggle-btn" id="themeToggle" type="button" aria-label="Theme umschalten">🌙 Dunkel</button>
       </div>
       <p class="eyebrow">Multi-View</p>
-      <h1>Zwei Streams.<br>Nebeneinander.</h1>
-      <p>Füge zwei DAZN-Links ein und verfolge beide Inhalte gleichzeitig auf einer Seite.</p>
+      <h1>Mehrere Streams.<br>Parallel.</h1>
+      <p>Füge Links ein und schaue mehrere Streams gleichzeitig auf einer Seite.</p>
     </header>
 
     <!-- Input Card -->
     <section class="input-card" aria-label="Link-Eingabe">
-      <div class="input-grid">
-        <div class="input-group">
-          <label for="link1">DAZN-Link 1</label>
-          <input type="url" id="link1" placeholder="https://www.dazn.com/..." autocomplete="off" spellcheck="false">
+      <div class="input-grid" id="linkInputsGrid">
+        <div class="input-group" data-index="0">
+          <label for="link0">Stream-Link 1</label>
+          <input type="url" id="link0" placeholder="https://..." autocomplete="off" spellcheck="false">
           <span class="hint">Vollständige URL einfügen</span>
         </div>
-        <div class="input-group">
-          <label for="link2">DAZN-Link 2</label>
-          <input type="url" id="link2" placeholder="https://www.dazn.com/..." autocomplete="off" spellcheck="false">
+        <div class="input-group" data-index="1">
+          <label for="link1">Stream-Link 2</label>
+          <input type="url" id="link1" placeholder="https://..." autocomplete="off" spellcheck="false">
           <span class="hint">Vollständige URL einfügen</span>
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" id="loadBtn" type="button">Nebeneinander anzeigen</button>
+        <button class="btn btn-primary" id="loadBtn" type="button">Streams anzeigen</button>
+        <button class="btn btn-secondary" id="addStreamBtn" type="button">+ Stream hinzufügen</button>
         <button class="btn btn-secondary" id="clearBtn" type="button">Zurücksetzen</button>
       </div>
     </section>
@@ -477,67 +492,12 @@
         <h2>Ansicht</h2>
         <span id="statusText">Bereit</span>
       </div>
-      <div class="viewers-grid" id="viewersGrid">
-        <!-- Panel 1 -->
-        <div class="viewer-panel" id="panel1">
-          <div class="viewer-label">
-            <div class="viewer-label-left">
-              <span class="title">Stream 1</span>
-              <button class="toggle-btn active" id="toggle1" type="button" aria-pressed="true">
-                <span class="dot"></span> An
-              </button>
-              <div class="resize-control">
-                <label for="height1">Höhe</label>
-                <input type="range" id="height1" min="30" max="85" value="56">
-                <span class="size-value" id="heightVal1">56%</span>
-              </div>
-              <button class="toggle-btn" id="fs1" type="button">Vollbild</button>
-            </div>
-            <a id="openLink1" class="open-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">In neuem Tab öffnen</a>
-          </div>
-          <div class="viewer-frame-wrap" id="wrap1">
-            <div class="viewer-empty" id="empty1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <polygon points="10 9 16 12 10 15 10 9"></polygon>
-              </svg>
-              <p>Link einfügen und auf „Anzeigen“ klicken</p>
-            </div>
-          </div>
-        </div>
-        <!-- Panel 2 -->
-        <div class="viewer-panel" id="panel2">
-          <div class="viewer-label">
-            <div class="viewer-label-left">
-              <span class="title">Stream 2</span>
-              <button class="toggle-btn active" id="toggle2" type="button" aria-pressed="true">
-                <span class="dot"></span> An
-              </button>
-              <div class="resize-control">
-                <label for="height2">Höhe</label>
-                <input type="range" id="height2" min="30" max="85" value="56">
-                <span class="size-value" id="heightVal2">56%</span>
-              </div>
-              <button class="toggle-btn" id="fs2" type="button">Vollbild</button>
-            </div>
-            <a id="openLink2" class="open-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">In neuem Tab öffnen</a>
-          </div>
-          <div class="viewer-frame-wrap" id="wrap2">
-            <div class="viewer-empty" id="empty2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <polygon points="10 9 16 12 10 15 10 9"></polygon>
-              </svg>
-              <p>Link einfügen und auf „Anzeigen“ klicken</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="viewers-grid" id="viewersGrid"></div>
     </section>
 
     <!-- Notice -->
     <div class="notice">
-      <p><strong>Hinweis:</strong> Viele Anbieter (u. a. DAZN) blockieren das Einbetten oder lassen Login/Cookies im iframe nicht korrekt funktionieren (Consent-Loop, erneute Anmeldung). Wenn etwas nicht geht: klicke bei dem betroffenen Panel auf <strong>„In neuem Tab öffnen“</strong>, melde dich dort an/akzeptiere Cookies und lasse den Stream im Tab laufen. Die zuverlässigste Lösung ist oft: beide Links in zwei Browser-Tabs/Fenstern nebeneinander (Snap).</p>
+      <p><strong>Hinweis:</strong> Einige Anbieter blockieren das Einbetten (X-Frame-Options/CSP) oder lassen Login/Cookies im iframe nicht korrekt funktionieren. Wenn etwas nicht lädt oder Login/Consent klemmt: nutze <strong>„In neuem Tab öffnen“</strong>. Mehrere Fenster/Tabs nebeneinander sind oft am zuverlässigsten.</p>
     </div>
 
     <!-- Footer -->
@@ -548,60 +508,33 @@
 
   <script>
     (function() {
-      const link1Input = document.getElementById('link1');
-      const link2Input = document.getElementById('link2');
+      const MAX_STREAMS = 8;
+      let streamUrls = ['', ''];
+
+      const linkInputsGrid = document.getElementById('linkInputsGrid');
+      const viewersGrid = document.getElementById('viewersGrid');
       const loadBtn = document.getElementById('loadBtn');
       const clearBtn = document.getElementById('clearBtn');
-      const wrap1 = document.getElementById('wrap1');
-      const wrap2 = document.getElementById('wrap2');
-      const empty1 = document.getElementById('empty1');
-      const empty2 = document.getElementById('empty2');
-      const openLink1 = document.getElementById('openLink1');
-      const openLink2 = document.getElementById('openLink2');
+      const addStreamBtn = document.getElementById('addStreamBtn');
       const statusText = document.getElementById('statusText');
-
-      const panel1 = document.getElementById('panel1');
-      const panel2 = document.getElementById('panel2');
-      const toggle1 = document.getElementById('toggle1');
-      const toggle2 = document.getElementById('toggle2');
-      const height1 = document.getElementById('height1');
-      const height2 = document.getElementById('height2');
-      const heightVal1 = document.getElementById('heightVal1');
-      const heightVal2 = document.getElementById('heightVal2');
-      const viewersGrid = document.getElementById('viewersGrid');
-      const fs1Btn = document.getElementById('fs1');
-      const fs2Btn = document.getElementById('fs2');
       const themeToggle = document.getElementById('themeToggle');
-
-      // Store current URLs so toggling back on can restore
-      let currentUrl1 = '';
-      let currentUrl2 = '';
 
       function applyTheme(isDark) {
         document.body.classList.toggle('dark', isDark);
-        if (themeToggle) {
-          themeToggle.textContent = isDark ? '☀️ Hell' : '🌙 Dunkel';
-        }
-        try {
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
+        if (themeToggle) themeToggle.textContent = isDark ? '☀️ Hell' : '🌙 Dunkel';
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
       }
 
-      // Init theme
       (function initTheme() {
         let stored = null;
-        try {
-          stored = localStorage.getItem('theme');
-        } catch (e) {}
+        try { stored = localStorage.getItem('theme'); } catch (e) {}
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const useDark = stored ? stored === 'dark' : prefersDark;
-        applyTheme(useDark);
+        applyTheme(stored ? stored === 'dark' : prefersDark);
       })();
 
       if (themeToggle) {
         themeToggle.addEventListener('click', function() {
-          const isDark = document.body.classList.contains('dark');
-          applyTheme(!isDark);
+          applyTheme(!document.body.classList.contains('dark'));
         });
       }
 
@@ -610,17 +543,12 @@
         try {
           const url = new URL(str);
           return url.protocol === 'http:' || url.protocol === 'https:';
-        } catch (e) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
 
       function setViewer(wrapEl, emptyEl, url, openLinkEl) {
-        const existingIframe = wrapEl.querySelector('iframe');
-        if (existingIframe) {
-          existingIframe.remove();
-        }
-
+        const existing = wrapEl.querySelector('iframe');
+        if (existing) existing.remove();
         if (url && isValidUrl(url)) {
           if (emptyEl) emptyEl.style.display = 'none';
           const iframe = document.createElement('iframe');
@@ -629,11 +557,7 @@
           iframe.referrerPolicy = 'no-referrer-when-downgrade';
           iframe.title = 'Stream Ansicht';
           wrapEl.appendChild(iframe);
-
-          if (openLinkEl) {
-            openLinkEl.href = url;
-            openLinkEl.style.display = 'inline';
-          }
+          if (openLinkEl) { openLinkEl.href = url; openLinkEl.style.display = 'inline'; }
         } else {
           if (emptyEl) emptyEl.style.display = 'flex';
           if (openLinkEl) openLinkEl.style.display = 'none';
@@ -641,139 +565,165 @@
       }
 
       function updateGridLayout() {
-        const p1Off = panel1.classList.contains('is-off');
-        const p2Off = panel2.classList.contains('is-off');
-        if (p1Off || p2Off) {
-          viewersGrid.classList.add('single');
-        } else {
-          viewersGrid.classList.remove('single');
-        }
+        const panels = viewersGrid.querySelectorAll('.viewer-panel');
+        const total = panels.length;
+        const offCount = Array.from(panels).filter(p => p.classList.contains('is-off')).length;
+        const visible = total - offCount;
+        viewersGrid.classList.toggle('single', visible <= 1);
       }
 
-      // Load button
-      loadBtn.addEventListener('click', function() {
-        const url1 = link1Input.value.trim();
-        const url2 = link2Input.value.trim();
+      function renderAll() {
+        // inputs
+        linkInputsGrid.innerHTML = '';
+        streamUrls.forEach(function(url, i) {
+          const group = document.createElement('div');
+          group.className = 'input-group';
+          group.dataset.index = i;
+          group.innerHTML = `
+            <label for="link${i}">Stream-Link ${i + 1}</label>
+            <input type="url" id="link${i}" placeholder="https://..." autocomplete="off" spellcheck="false" value="${String(url).replace(/"/g, '&quot;')}">
+            <span class="hint">Vollständige URL einfügen</span>
+          `;
+          linkInputsGrid.appendChild(group);
+          const inp = group.querySelector('input');
+          inp.addEventListener('input', function() { streamUrls[i] = inp.value; });
+          inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') loadBtn.click(); });
+        });
 
-        const url1Valid = url1 === '' || isValidUrl(url1);
-        const url2Valid = url2 === '' || isValidUrl(url2);
+        // panels
+        viewersGrid.innerHTML = '';
+        streamUrls.forEach(function(url, i) {
+          const panel = document.createElement('div');
+          panel.className = 'viewer-panel';
+          panel.id = 'panel' + i;
+          panel.innerHTML = `
+            <div class="viewer-label">
+              <div class="viewer-label-left">
+                <span class="title">Stream ${i + 1}</span>
+                <button class="toggle-btn active" id="toggle${i}" type="button" aria-pressed="true"><span class="dot"></span> An</button>
+                <div class="resize-control">
+                  <label for="height${i}">Höhe</label>
+                  <input type="range" id="height${i}" min="30" max="85" value="56">
+                  <span class="size-value" id="heightVal${i}">56%</span>
+                </div>
+                <button class="toggle-btn" id="fs${i}" type="button">Vollbild</button>
+                <button class="toggle-btn remove-btn" id="remove${i}" type="button">Entfernen</button>
+              </div>
+              <a id="openLink${i}" class="open-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">In neuem Tab öffnen</a>
+            </div>
+            <div class="viewer-frame-wrap" id="wrap${i}">
+              <div class="viewer-empty" id="empty${i}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polygon points="10 9 16 12 10 15 10 9"></polygon>
+                </svg>
+                <p>Link einfügen und auf „Anzeigen“ klicken</p>
+              </div>
+            </div>
+          `;
+          viewersGrid.appendChild(panel);
 
-        if (!url1Valid || !url2Valid) {
-          statusText.textContent = 'Bitte gültige https:// Links eingeben.';
+          const toggle = panel.querySelector('#toggle' + i);
+          const height = panel.querySelector('#height' + i);
+          const heightVal = panel.querySelector('#heightVal' + i);
+          const fsBtn = panel.querySelector('#fs' + i);
+          const removeBtn = panel.querySelector('#remove' + i);
+          const wrap = panel.querySelector('#wrap' + i);
+          const empty = panel.querySelector('#empty' + i);
+          const openLink = panel.querySelector('#openLink' + i);
+
+          toggle.addEventListener('click', function() {
+            const isOff = panel.classList.toggle('is-off');
+            if (isOff) {
+              toggle.classList.remove('active');
+              toggle.innerHTML = '<span class="dot"></span> Aus';
+              toggle.setAttribute('aria-pressed', 'false');
+            } else {
+              toggle.classList.add('active');
+              toggle.innerHTML = '<span class="dot"></span> An';
+              toggle.setAttribute('aria-pressed', 'true');
+              if (streamUrls[i]) setViewer(wrap, empty, streamUrls[i], openLink);
+            }
+            updateGridLayout();
+          });
+
+          height.addEventListener('input', function() {
+            wrap.style.paddingTop = height.value + '%';
+            heightVal.textContent = height.value + '%';
+          });
+
+          fsBtn.addEventListener('click', function() {
+            if (panel.requestFullscreen) panel.requestFullscreen();
+            else if (panel.webkitRequestFullscreen) panel.webkitRequestFullscreen();
+            else if (panel.msRequestFullscreen) panel.msRequestFullscreen();
+          });
+
+          removeBtn.addEventListener('click', function() {
+            if (streamUrls.length <= 1) {
+              statusText.textContent = 'Mindestens 1 Stream bleibt übrig.';
+              statusText.style.color = '#d32f2f';
+              return;
+            }
+            streamUrls.splice(i, 1);
+            renderAll();
+            statusText.style.color = '';
+            statusText.textContent = 'Stream entfernt.';
+            addStreamBtn.disabled = streamUrls.length >= MAX_STREAMS;
+          });
+
+          // render existing url if any
+          if (streamUrls[i]) setViewer(wrap, empty, streamUrls[i], openLink);
+        });
+
+        updateGridLayout();
+        addStreamBtn.disabled = streamUrls.length >= MAX_STREAMS;
+      }
+
+      renderAll();
+
+      addStreamBtn.addEventListener('click', function() {
+        if (streamUrls.length >= MAX_STREAMS) {
+          statusText.textContent = 'Maximal 8 Streams möglich.';
           statusText.style.color = '#d32f2f';
           return;
         }
-
+        streamUrls.push('');
+        renderAll();
         statusText.style.color = '';
-        currentUrl1 = url1;
-        currentUrl2 = url2;
-
-        if (!panel1.classList.contains('is-off')) {
-          setViewer(wrap1, empty1, url1, openLink1);
-        }
-        if (!panel2.classList.contains('is-off')) {
-          setViewer(wrap2, empty2, url2, openLink2);
-        }
-
-        if (url1 || url2) {
-          statusText.textContent = 'Aktualisiert';
-        } else {
-          statusText.textContent = 'Bereit';
-        }
+        statusText.textContent = `Stream ${streamUrls.length} hinzugefügt.`;
       });
 
-      // Clear button
+      loadBtn.addEventListener('click', function() {
+        // sync inputs
+        streamUrls = streamUrls.map(function(_, i) {
+          const inp = document.getElementById('link' + i);
+          return inp ? inp.value.trim() : '';
+        });
+        for (var i = 0; i < streamUrls.length; i++) {
+          if (streamUrls[i] !== '' && !isValidUrl(streamUrls[i])) {
+            statusText.textContent = 'Bitte gültige https:// Links eingeben.';
+            statusText.style.color = '#d32f2f';
+            return;
+          }
+        }
+        statusText.style.color = '';
+        streamUrls.forEach(function(url, i) {
+          const panel = document.getElementById('panel' + i);
+          const wrap = document.getElementById('wrap' + i);
+          const empty = document.getElementById('empty' + i);
+          const openLink = document.getElementById('openLink' + i);
+          if (panel && !panel.classList.contains('is-off')) {
+            setViewer(wrap, empty, url, openLink);
+          }
+        });
+        statusText.textContent = 'Aktualisiert';
+      });
+
       clearBtn.addEventListener('click', function() {
-        link1Input.value = '';
-        link2Input.value = '';
-        currentUrl1 = '';
-        currentUrl2 = '';
-        setViewer(wrap1, empty1, '', openLink1);
-        setViewer(wrap2, empty2, '', openLink2);
+        streamUrls = streamUrls.map(function() { return ''; });
+        renderAll();
         statusText.textContent = 'Bereit';
         statusText.style.color = '';
-      });
-
-      // Toggle panel 1
-      toggle1.addEventListener('click', function() {
-        const isOff = panel1.classList.toggle('is-off');
-        if (isOff) {
-          toggle1.classList.remove('active');
-          toggle1.innerHTML = '<span class="dot"></span> Aus';
-          toggle1.setAttribute('aria-pressed', 'false');
-        } else {
-          toggle1.classList.add('active');
-          toggle1.innerHTML = '<span class="dot"></span> An';
-          toggle1.setAttribute('aria-pressed', 'true');
-          if (currentUrl1) {
-            setViewer(wrap1, empty1, currentUrl1, openLink1);
-          }
-        }
-        updateGridLayout();
-      });
-
-      // Toggle panel 2
-      toggle2.addEventListener('click', function() {
-        const isOff = panel2.classList.toggle('is-off');
-        if (isOff) {
-          toggle2.classList.remove('active');
-          toggle2.innerHTML = '<span class="dot"></span> Aus';
-          toggle2.setAttribute('aria-pressed', 'false');
-        } else {
-          toggle2.classList.add('active');
-          toggle2.innerHTML = '<span class="dot"></span> An';
-          toggle2.setAttribute('aria-pressed', 'true');
-          if (currentUrl2) {
-            setViewer(wrap2, empty2, currentUrl2, openLink2);
-          }
-        }
-        updateGridLayout();
-      });
-
-      // Resize height 1
-      height1.addEventListener('input', function() {
-        const val = height1.value;
-        wrap1.style.paddingTop = val + '%';
-        heightVal1.textContent = val + '%';
-      });
-
-      // Resize height 2
-      height2.addEventListener('input', function() {
-        const val = height2.value;
-        wrap2.style.paddingTop = val + '%';
-        heightVal2.textContent = val + '%';
-      });
-
-      function requestPanelFullscreen(panelEl) {
-        const target = panelEl || null;
-        if (!target) return;
-        if (target.requestFullscreen) {
-          target.requestFullscreen();
-        } else if (target.webkitRequestFullscreen) {
-          target.webkitRequestFullscreen();
-        } else if (target.msRequestFullscreen) {
-          target.msRequestFullscreen();
-        }
-      }
-
-      if (fs1Btn) {
-        fs1Btn.addEventListener('click', function() {
-          requestPanelFullscreen(panel1);
-        });
-      }
-      if (fs2Btn) {
-        fs2Btn.addEventListener('click', function() {
-          requestPanelFullscreen(panel2);
-        });
-      }
-
-      // Enter key submits
-      [link1Input, link2Input].forEach(function(input) {
-        input.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter') {
-            loadBtn.click();
-          }
-        });
       });
     })();
   </script>
